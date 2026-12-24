@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daily School Brief — Semester 2</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Cairo", Arial, sans-serif;
+      background: #f1f5f9;
+      color: #0f172a;
+      font-size: 16px;
+      line-height: 1.5;
+      padding: 12px;
+      width: 100%;
+    }
+    .container { width: 100%; max-width: 100%; margin: 0 auto; }
+    header {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 12px;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid #cbd5e1;
+    }
+    .title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    h1 { font-size: 1.5rem; font-weight: 700; color: #0f172a; }
+    .badge-header {
+      font-size: 0.85rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: #e0e7ff;
+      color: #3730a3;
+      font-weight: 600;
+    }
+    .subtitle { font-size: 0.9rem; color: #64748b; margin-top: 4px; }
+    .switcher {
+      display: flex;
+      width: 100%;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 4px;
+      gap: 4px;
+    }
+    .switcher button {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: #475569;
+      font-size: 1rem;
+      font-weight: 600;
+      padding: 10px 12px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .switcher button.active {
+      background: #2563eb;
+      color: #ffffff;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .stat-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 12px 6px;
+      text-align: center;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+      min-width: 0;
+    }
+    .stat-num { font-size: 1.65rem; font-weight: 700; }
+    .stat-num.hw { color: #2563eb; }
+    .stat-num.quiz { color: #d97706; }
+    .stat-num.content { color: #059669; }
+    .stat-label { font-size: 0.8rem; color: #64748b; margin-top: 2px; font-weight: 600; line-height: 1.25; }
+    .toolbar {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 14px;
+      font-size: 0.9rem;
+    }
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; width: 100%; }
+    .filters button {
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #475569;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .filters button.active {
+      background: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
+    }
+    .hint { color: #64748b; font-size: 0.85rem; }
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 14px;
+      width: 100%;
+    }
+    .card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+      overflow-wrap: break-word;
+      word-break: break-word;
+    }
+    .card.en { direction: ltr; text-align: left; }
+    .card.ar { direction: rtl; text-align: right; }
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+    .subject { font-size: 1.2rem; font-weight: 700; color: #0f172a; }
+    .pills { display: flex; gap: 6px; flex-wrap: wrap; }
+    .pill {
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .pill-quiz { background: #fef3c7; color: #b45309; }
+    .pill-hw { background: #dbeafe; color: #1d4ed8; }
+    .section-label { font-size: 0.82rem; font-weight: 700; color: #64748b; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.02em; }
+    .content-text { font-size: 1rem; color: #334155; }
+    .quiz-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 9px;
+      padding: 10px 12px;
+      font-size: 0.95rem;
+    }
+    .quiz-title { font-weight: 600; color: #92400e; }
+    .quiz-date { font-weight: 700; color: #b45309; }
+    .hw-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 9px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+    .hw-item input { margin-top: 4px; width: 18px; height: 18px; flex-shrink: 0; accent-color: #2563eb; cursor: pointer; }
+    .hw-text { color: #0f172a; }
+    .hw-text.done { text-decoration: line-through; color: #94a3b8; }
+    .hw-due { font-size: 0.85rem; color: #64748b; margin-top: 3px; }
+
+    @media (min-width: 1024px) {
+      body { padding: 20px; font-size: 14px; }
+      .container { max-width: 960px; }
+      header { flex-direction: row; align-items: center; justify-content: space-between; }
+      h1 { font-size: 1.35rem; }
+      .switcher { width: auto; }
+      .switcher button { flex: none; padding: 6px 16px; font-size: 0.875rem; }
+      .stats { gap: 12px; margin-bottom: 18px; }
+      .stat-card { padding: 14px 10px; }
+      .stat-num { font-size: 1.65rem; }
+      .stat-label { font-size: 0.75rem; }
+      .toolbar { flex-direction: row; align-items: center; justify-content: space-between; font-size: 0.78rem; }
+      .filters { width: auto; }
+      .filters button { padding: 6px 14px; font-size: 0.78rem; }
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+      .card { padding: 16px; }
+      .subject { font-size: 1rem; }
+      .content-text { font-size: 0.84rem; }
+      .quiz-box, .hw-item { font-size: 0.82rem; padding: 9px 11px; }
+      .hw-item input { width: 15px; height: 15px; margin-top: 3px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <div class="title-row">
+          <h1>ملخص المدرسة اليومي</h1>
+          <span class="badge-header">Sample — Semester 2</span>
+        </div>
+        <p class="subtitle">Sample data for preview • Last updated: Sun, Jan 10, 2027</p>
+      </div>
+
+      <div class="switcher" role="tablist">
+        <button id="btn-darine" onclick="selectStudent('darine')">دارين (7B)</button>
+        <button id="btn-adham" onclick="selectStudent('adham')">أدهم (7C)</button>
+      </div>
+    </header>
+
+    <section class="stats">
+      <div class="stat-card">
+        <div id="stat-hw" class="stat-num hw">0</div>
+        <div class="stat-label">Pending Homework</div>
+      </div>
+      <div class="stat-card">
+        <div id="stat-quiz" class="stat-num quiz">0</div>
+        <div class="stat-label">Upcoming Quizzes</div>
+      </div>
+      <div class="stat-card">
+        <div id="stat-content" class="stat-num content">0</div>
+        <div class="stat-label">New Content</div>
+      </div>
+    </section>
+
+    <div class="toolbar">
+      <div class="filters">
+        <button onclick="setFilter('all')" id="filter-all">All Subjects</button>
+        <button onclick="setFilter('hw')" id="filter-hw">Homework</button>
+        <button onclick="setFilter('quiz')" id="filter-quiz">Quizzes</button>
+      </div>
+      <span class="hint">اضغط ✓ بجانب أي Homework لما يخلص</span>
+    </div>
+
+    <main id="cards" class="grid"></main>
+  </div>
+
+  <script>
+    const data = {
+      darine: [
+        {
+          subject: "Math",
+          lang: "en",
+          content: "Week 1 — Lesson 1.1: Integers & Operations (PDF + PPT)",
+          quiz: { title: "Quiz 1 — Integers", date: "Thu, Jan 14" },
+          homework: [
+            { id: "d-math-1", text: "IXL Practice: Add & subtract integers", due: "Tue, Jan 12" }
+          ]
+        },
+        {
+          subject: "العربي",
+          lang: "ar",
+          content: "Week 1 — شرح درس القراءة الأول (عرض تقديمي)",
+          quiz: null,
+          homework: [
+            { id: "d-ar-1", text: "واجب سلاح التلميذ — ص 14 (تدريبات النحو)", due: "الأربعاء 13 يناير" }
+          ]
+        },
+        {
+          subject: "Science",
+          lang: "en",
+          content: "Week 1 — Topic 3 Intro (Energy Transfer)",
+          quiz: { title: "Quick Check — Energy", date: "Mon, Jan 18" },
+          homework: []
+        },
+        {
+          subject: "Social Studies",
+          lang: "en",
+          content: "Week 1 — Ancient Civilizations Map (2-week packet)",
+          quiz: null,
+          homework: []
+        },
+        {
+          subject: "الدراسات الاجتماعية",
+          lang: "ar",
+          content: "Week 1 — مراجعة وتدريبات الوحدة الأولى",
+          quiz: null,
+          homework: [
+            { id: "d-ssar-1", text: "قراءة الملخص وحل سؤال الخريطة", due: "الخميس 14 يناير" }
+          ]
+        },
+        {
+          subject: "English",
+          lang: "en",
+          content: "Week 1 — Vocabulary List & Reading Passage",
+          quiz: { title: "Vocab Quiz 1", date: "Wed, Jan 13" },
+          homework: [
+            { id: "d-en-1", text: "Write a short paragraph using 5 new vocabulary words", due: "Tue, Jan 12" }
+          ]
+        }
+      ],
+      adham: [
+        {
+          subject: "Math",
+          lang: "en",
+          content: "Week 1 — Lesson 1.1: Integers & Operations (PDF + PPT)",
+          quiz: { title: "Quiz 1 — Integers", date: "Thu, Jan 14" },
+          homework: [
+            { id: "a-math-1", text: "IXL Practice: Add & subtract integers", due: "Tue, Jan 12" }
+          ]
+        },
+        {
+          subject: "العربي",
+          lang: "ar",
+          content: "Week 1 — شرح درس القراءة الأول (عرض تقديمي)",
+          quiz: null,
+          homework: [
+            { id: "a-ar-1", text: "واجب سلاح التلميذ — ص 14", due: "الأربعاء 13 يناير" }
+          ]
+        },
+        {
+          subject: "STEM",
+          lang: "en",
+          content: "Week 1 — Semester 2 Project Launch Guide",
+          quiz: null,
+          homework: [
+            { id: "a-stem-1", text: "Bring initial project materials", due: "Sun, Jan 17" }
+          ]
+        },
+        {
+          subject: "التربية الإسلامية",
+          lang: "ar",
+          content: "Week 1 — سورة جديدة وشرح المعاني",
+          quiz: { title: "تسميع الآيات 1–10", date: "الثلاثاء 12 يناير" },
+          homework: []
+        }
+      ]
+    };
+
+    let currentStudent = "darine";
+    let currentFilter = "all";
+    const completed = new Set();
+
+    function selectStudent(name) {
+      currentStudent = name;
+      render();
+    }
+
+    function setFilter(filter) {
+      currentFilter = filter;
+      render();
+    }
+
+    function toggleDone(id) {
+      if (completed.has(id)) completed.delete(id);
+      else completed.add(id);
+      render();
+    }
+
+    function render() {
+      document.getElementById("btn-darine").className = currentStudent === "darine" ? "active" : "";
+      document.getElementById("btn-adham").className = currentStudent === "adham" ? "active" : "";
+
+      ["all", "hw", "quiz"].forEach(f => {
+        document.getElementById("filter-" + f).className = currentFilter === f ? "active" : "";
+      });
+
+      const items = data[currentStudent];
+      let hwRemaining = 0, quizCount = 0, contentCount = 0;
+      items.forEach(item => {
+        if (item.content) contentCount++;
+        if (item.quiz) quizCount++;
+        item.homework.forEach(hw => { if (!completed.has(hw.id)) hwRemaining++; });
+      });
+
+      document.getElementById("stat-hw").textContent = hwRemaining;
+      document.getElementById("stat-quiz").textContent = quizCount;
+      document.getElementById("stat-content").textContent = contentCount;
+
+      const filtered = items.filter(item => {
+        if (currentFilter === "hw") return item.homework.length > 0;
+        if (currentFilter === "quiz") return !!item.quiz;
+        return true;
+      });
+
+      document.getElementById("cards").innerHTML = filtered.map(item => `
+        <article class="card ${item.lang}">
+          <div class="card-header">
+            <h2 class="subject">${item.subject}</h2>
+            <div class="pills">
+              ${item.quiz ? `<span class="pill pill-quiz">Quiz</span>` : ""}
+              ${item.homework.length ? `<span class="pill pill-hw">Homework</span>` : ""}
+            </div>
+          </div>
+
+          ${item.content ? `
+            <div>
+              <div class="section-label">📄 New Content</div>
+              <p class="content-text">${item.content}</p>
+            </div>
+          ` : ""}
+
+          ${item.quiz ? `
+            <div class="quiz-box">
+              <span class="quiz-title">📝 ${item.quiz.title}</span>
+              <span class="quiz-date">${item.quiz.date}</span>
+            </div>
+          ` : ""}
+
+          ${item.homework.length ? `
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <div class="section-label">✅ Homework</div>
+              ${item.homework.map(hw => {
+                const done = completed.has(hw.id);
+                return `
+                  <label class="hw-item">
+                    <input type="checkbox" ${done ? "checked" : ""} onchange="toggleDone('${hw.id}')" />
+                    <div>
+                      <div class="hw-text ${done ? "done" : ""}">${hw.text}</div>
+                      <div class="hw-due">Due: ${hw.due}</div>
+                    </div>
+                  </label>
+                `;
+              }).join("")}
+            </div>
+          ` : ""}
+        </article>
+      `).join("");
+    }
+
+    render();
+  </script>
+</body>
+</html>
