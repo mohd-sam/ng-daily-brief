@@ -12,13 +12,20 @@
     }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Cairo", Arial, sans-serif;
-      background: #f1f5f9;
+      background: #fdf2f8;
       color: #0f172a;
       font-size: 16px;
       line-height: 1.5;
       padding: 12px;
       width: 100%;
+      transition: background 0.2s ease;
     }
+    body.theme-darine { background: #fdf2f8; }
+    body.theme-adham { background: #eff6ff; }
+    body.theme-darine header { border-bottom-color: #fbcfe8; }
+    body.theme-adham header { border-bottom-color: #bfdbfe; }
+    body.theme-darine .switcher button.active { background: #db2777; color: #ffffff; }
+    body.theme-adham .switcher button.active { background: #2563eb; color: #ffffff; }
     .container { width: 100%; max-width: 100%; margin: 0 auto; }
     header {
       display: flex;
@@ -363,6 +370,7 @@
     }
 
     function render() {
+      document.body.className = currentStudent === "darine" ? "theme-darine" : "theme-adham";
       document.getElementById("btn-darine").className = currentStudent === "darine" ? "active" : "";
       document.getElementById("btn-adham").className = currentStudent === "adham" ? "active" : "";
 
